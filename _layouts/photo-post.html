@@ -14,6 +14,18 @@
     margin-bottom: 2rem;
   }
 
+  .content {
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    font-family: Georgia, serif;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .content p {
+    margin-bottom: 1rem;
+  }
+
   .gallery {
     display: flex;
     flex-wrap: wrap;
@@ -40,7 +52,9 @@
 <header>
   <h1>{{ page.title }}</h1>
 </header>
-{{ content }}
+<div class="content">
+  {{ content }}
+</div>
 <div class="gallery">
   {% for photo in page.photos %}
   {% assign src = '/assets/' | append: page.folder | append: '/' | append: photo | relative_url %}
