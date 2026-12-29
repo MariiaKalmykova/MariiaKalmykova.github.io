@@ -9,6 +9,28 @@
     font-family: Georgia, serif;
   }
 
+  .site-header {
+    border-bottom: 1px solid #e8e8e8;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+  }
+
+  .site-title {
+    font-size: 1.625rem;
+    font-weight: 400;
+    line-height: 2.625rem;
+    margin-bottom: 0;
+  }
+
+  .site-title a {
+    color: #424242;
+    text-decoration: none;
+  }
+
+  .site-title a:hover {
+    color: #111;
+  }
+
   header {
     text-align: center;
     margin-bottom: 2rem;
@@ -98,6 +120,9 @@
     margin: 1rem auto;
   }
 </style>
+<div class="site-header">
+  <h1 class="site-title"><a href="{{ '/' | relative_url }}">Mariia Kalmykova Blog</a></h1>
+</div>
 <header>
   <h1>{{ page.title }}</h1>
   <p class="post-meta">{{ page.date | date: "%d.%m.%Y" }} Mariia Kalmykova</p>
