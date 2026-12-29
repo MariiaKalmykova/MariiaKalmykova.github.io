@@ -7,6 +7,38 @@
   <title>{{ page.title }} | {{ site.title }}</title>
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
   <style>
+    body {
+      font-family: Georgia, serif;
+    }
+
+    .post-title-custom {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .post-meta-custom {
+      text-align: center;
+      color: #828282;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .content-custom {
+      max-width: 100%;
+      margin: 0 auto 3rem;
+      padding: 0 1.5rem;
+      font-family: Georgia, serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      text-align: left;
+      color: #555;
+    }
+
+    .content-custom p {
+      margin-bottom: 1rem;
+    }
+
     .gallery {
       display: flex;
       flex-wrap: wrap;
@@ -30,11 +62,6 @@
       content: "";
       flex-grow: 10;
     }
-
-    .post-content {
-      font-size: 0.9rem;
-      color: #555;
-    }
   </style>
 </head>
 <body>
@@ -56,26 +83,19 @@
 
   <main class="page-content" aria-label="Content">
     <div class="wrapper">
-      <article class="post h-entry">
-        <header class="post-header">
-          <h1 class="post-title p-name">{{ page.title }}</h1>
-          <p class="post-meta">
-            <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
-            • <span class="p-author h-card">Mariia Kalmykova</span>
-          </p>
-        </header>
+      <h1 class="post-title-custom">{{ page.title }}</h1>
+      <p class="post-meta-custom">{{ page.date | date: "%d.%m.%Y" }} Mariia Kalmykova</p>
 
-        <div class="post-content e-content">
-          {{ content }}
-        </div>
+      <div class="content-custom">
+        {{ content }}
+      </div>
 
-        <div class="gallery">
-          {% for photo in page.photos %}
-          {% assign src = '/assets/' | append: page.folder | append: '/' | append: photo | relative_url %}
-          <div class="photo"><img src="{{ src }}" alt="{{ page.title }}, photo {{ forloop.index }}" loading="lazy"></div>
-          {% endfor %}
-        </div>
-      </article>
+      <div class="gallery">
+        {% for photo in page.photos %}
+        {% assign src = '/assets/' | append: page.folder | append: '/' | append: photo | relative_url %}
+        <div class="photo"><img src="{{ src }}" alt="{{ page.title }}, photo {{ forloop.index }}" loading="lazy"></div>
+        {% endfor %}
+      </div>
     </div>
   </main>
 
