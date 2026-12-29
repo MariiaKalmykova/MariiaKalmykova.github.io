@@ -14,6 +14,13 @@
     margin-bottom: 2rem;
   }
 
+  .post-meta {
+    text-align: center;
+    color: #828282;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
   .content {
     max-width: 100%;
     margin: 0 auto 3rem;
@@ -33,6 +40,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+    margin-bottom: 3rem;
   }
 
   .gallery .photo {
@@ -51,9 +59,48 @@
     content: "";
     flex-grow: 10;
   }
+
+  footer {
+    border-top: 1px solid #e8e8e8;
+    padding: 2rem 0;
+    text-align: center;
+  }
+
+  .footer-heading {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+  }
+
+  .social-links {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+  }
+
+  .social-links li {
+    display: inline;
+    margin: 0 0.5rem;
+  }
+
+  .social-links a {
+    color: #828282;
+    text-decoration: none;
+  }
+
+  .social-links a:hover {
+    color: #111;
+  }
+
+  .footer-description {
+    color: #828282;
+    font-size: 0.9rem;
+    max-width: 600px;
+    margin: 1rem auto;
+  }
 </style>
 <header>
   <h1>{{ page.title }}</h1>
+  <p class="post-meta">{{ page.date | date: "%d.%m.%Y" }} Mariia Kalmykova</p>
 </header>
 <div class="content">
   {{ content }}
@@ -64,3 +111,11 @@
   <div class="photo"><img src="{{ src }}" alt="{{ page.title }}, photo {{ forloop.index }}" loading="lazy"></div>
   {% endfor %}
 </div>
+<footer>
+  <div class="footer-heading">{{ site.title }}</div>
+  <ul class="social-links">
+    <li><a href="https://instagram.com/{{ site.instagram_username }}">meyka2510</a></li>
+    <li><a href="https://linkedin.com/in/{{ site.linkedin_username }}">mariia-kalmykova</a></li>
+  </ul>
+  <p class="footer-description">{{ site.description }}</p>
+</footer>
