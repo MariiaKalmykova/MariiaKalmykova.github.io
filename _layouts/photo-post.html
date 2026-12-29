@@ -35,7 +35,7 @@
     gap: 12px;
   }
 
-  .gallery a {
+  .gallery .photo {
     flex: 1 0 auto;
     height: 340px;
     max-width: 100%;
@@ -61,6 +61,6 @@
 <div class="gallery">
   {% for photo in page.photos %}
   {% assign src = '/assets/' | append: page.folder | append: '/' | append: photo | relative_url %}
-  <a href="{{ src }}"><img src="{{ src }}" alt="{{ page.title }}, photo {{ forloop.index }}" loading="lazy"></a>
+  <div class="photo"><img src="{{ src }}" alt="{{ page.title }}, photo {{ forloop.index }}" loading="lazy"></div>
   {% endfor %}
 </div>
